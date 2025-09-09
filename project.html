@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tattva Alliance</title>
+  <style>
+    :root {
+      --accent:#114b45;
+      --bg:#f8f7f3;
+      --text:#2a3a38;
+    }
+    body {
+      margin:0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    /* Header */
+    header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 25px;
+      background:#fff;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:1000;
+    }
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .logo img {
+        height:100px;
+        width:120px;
+        object-fit:cover; /* keeps aspect ratio */
+        border-radius:6px;
+    }
+    .logo strong {
+    font-size: 30px;     /* bigger text */
+    font-weight: 800;    /* bold */
+    color: var(--accent); /* same green shade */
+    }
+    .contact {
+      text-align:right;
+      font-size:13px;
+      color:#444;
+    }
+    .menu-btn {
+      font-size:26px;
+      margin-left:15px;
+      cursor:pointer;
+      color:var(--accent);
+    }
+
+    /* Side Menu */
+    .side-menu {
+      position:fixed;
+      top:0; right:-320px;
+      width:300px;
+      height:100%;
+      background:#fff;
+      box-shadow:-2px 0 12px rgba(0,0,0,0.1);
+      transition:right 0.3s ease;
+      overflow-y:auto;
+      z-index:2000;
+    }
+    .side-menu.active { right:0; }
+    .side-menu h2 {
+      background:var(--accent);
+      color:#fff;
+      margin:0;
+      padding:16px;
+      font-size:18px;
+    }
+    .accordion {
+      border-bottom:1px solid #eee;
+    }
+    .accordion button {
+      background:none;
+      border:none;
+      width:100%;
+      text-align:left;
+      padding:15px;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+      color:var(--accent);
+      outline:none;
+    }
+    .accordion button:hover {
+      background:#f5f5f5;
+    }
+    .panel {
+      max-height:0;
+      overflow:hidden;
+      padding:0 15px;
+      transition:max-height 0.3s ease;
+      font-size:14px;
+      color:#333;
+      line-height:1.4;
+    }
+    .accordion.active .panel {
+      max-height:500px; /* enough for text */
+      padding:10px 15px 15px;
+    }
+
+    /* Main */
+    main {
+      margin-top:90px;
+      padding:40px 20px;
+      max-width:1000px;
+      margin-left:auto;
+      margin-right:auto;
+      text-align:center;
+    }
+    main h1 {
+      font-size:30px;
+      color:var(--accent);
+      margin-bottom:15px;
+    }
+    main p {
+      color:#444;
+      max-width:750px;
+      margin:0 auto 20px;
+    }
+    .enquiry-btn {
+      background:var(--accent);
+      color:#fff;
+      padding:12px 24px;
+      border:none;
+      border-radius:6px;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:20px;
+    }
+    .enquiry-btn:hover {
+      background:#0c3b34;
+    }
+
+    /* Enquiry Popup */
+    .enquiry-popup {
+      display:none;
+      position:fixed;
+      top:0; left:0; right:0; bottom:0;
+      background:rgba(0,0,0,0.5);
+      z-index:2000;
+      justify-content:center;
+      align-items:center;
+    }
+    .enquiry-popup.active {
+      display:flex;
+    }
+    .popup-box {
+      background:#fff;
+      padding:20px;
+      border-radius:8px;
+      width:90%;
+      max-width:400px;
+      text-align:left;
+    }
+    .popup-box h2 {
+      margin-top:0;
+      color:var(--accent);
+    }
+    .popup-box input, .popup-box textarea {
+      width:100%;
+      margin:8px 0;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      font-size:14px;
+    }
+    .popup-box button {
+      background:var(--accent);
+      color:#fff;
+      padding:10px 20px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+    .popup-box button:hover {
+      background:#0c3b34;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="assets/logo.jpeg" alt="Logo">
+      <strong>Tattva Alliance</strong>
+    </div>
+    <div class="contact">
+      <div>📞 +91 97655 50023</div>
+      <div>✉️ tattvaalliance.group@gmail.com</div>
+      <div>📍 Metgutad, Mahabaleshwar-Panchgani Road</div>
+      <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    </div>
+  </header>
+
+  <!-- Side Menu -->
+  <div class="side-menu" id="sideMenu">
+    <h2>Our Services</h2>
+
+    <div class="accordion">
+      <button>Realty Developer</button>
+      <div class="panel">We develop premium and strategically located real estate projects. From concept to completion, Tattva Alliance delivers commercial, residential, and industrial developments.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Land Strategies</button>
+      <div class="panel">We assess land parcels for maximum potential, applying innovative use, zoning, and development models tailored for investor growth.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Estate Innovators</button>
+      <div class="panel">Integrating tech and design, we modernize land utility to match urban evolution and futuristic demands.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Land Parcel Acquisitions</button>
+      <div class="panel">We specialize in identifying, negotiating, and acquiring prime land parcels for clients and investors.</div>
+    </div>
+
+    <div class="accordion">
+      <button>PMC (Project Management Consultancy)</button>
+      <div class="panel">Providing comprehensive oversight, from planning to execution, ensuring on-time and within-budget project delivery.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Land Legal Clearance</button>
+      <div class="panel">Our team handles all documentation, registration, and legal hurdles, ensuring hassle-free land ownership transitions.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Litigation Expertise</button>
+      <div class="panel">Expert legal advisors representing clients in land disputes, ownership challenges, and regulatory matters.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Legal Clinic</button>
+      <div class="panel">A specialized division offering advisory and representation for all land-related legal complications.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Liasoning</button>
+      <div class="panel">Coordinating with government departments, urban authorities, and revenue departments to obtain necessary clearances and permissions.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Deal Structurer / Deal Maker</button>
+      <div class="panel">Crafting win-win deal frameworks that align the interests of buyers, sellers, developers, and authorities.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Settlement Specialist</button>
+      <div class="panel">We mediate, resolve and execute land settlements, ensuring minimal delays and maximum stakeholder satisfaction.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Conciliator</button>
+      <div class="panel">Neutral third-party services helping disputing parties resolve issues amicably without litigation.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Troubleshooter</button>
+      <div class="panel">On-ground experts to resolve unexpected legal, political, or social blockages in land and development processes.</div>
+    </div>
+
+    <div class="accordion">
+      <button>Asset Portfolio Management</button>
+      <div class="panel">Maximizing the value of real estate assets through smart strategies — including rental management, leasing, and long-term growth planning.</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main>
+    <h1>REALTY & LAND DEVELOPMENT SERVICES</h1>
+    <p>
+      Tattva Alliance delivers premium real estate solutions with complete legal & compliance expertise. 
+      Our approach integrates innovative land strategies, professional management, and effective negotiation 
+      to ensure trusted deals and proven growth.
+    </p>
+    <p>
+      Click the ☰ menu on the top right to explore all our services.
+    </p>
+    <!-- Enquiry Button -->
+    <button class="enquiry-btn" onclick="openEnquiry()">Send Enquiry</button>
+  </main>
+
+  <!-- Enquiry Popup -->
+  <div class="enquiry-popup" id="enquiryPopup">
+    <div class="popup-box">
+      <h2>Send Enquiry</h2>
+      <input type="text" id="enqName" placeholder="Your Name" required>
+      <input type="email" id="enqEmail" placeholder="Your Email" required>
+      <input type="tel" id="enqPhone" placeholder="Your Phone" required>
+      <textarea id="enqMessage" rows="4" placeholder="Your Message"></textarea>
+      <button onclick="submitEnquiry()">Submit</button>
+      <button onclick="closeEnquiry()" style="background:#aaa; margin-left:10px;">Close</button>
+    </div>
+  </div>
+  </main>
+
+  <!-- Script -->
+  <script>
+    function toggleMenu(){
+      document.getElementById("sideMenu").classList.toggle("active");
+    }
+
+    // Accordion toggle
+    document.querySelectorAll(".accordion button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const acc = btn.parentElement;
+        acc.classList.toggle("active");
+      });
+    });
+    function openEnquiry(){
+      document.getElementById("enquiryPopup").classList.add("active");
+    }
+    function closeEnquiry(){
+      document.getElementById("enquiryPopup").classList.remove("active");
+    }
+    function submitEnquiry(){
+      let name = document.getElementById("enqName").value;
+      let email = document.getElementById("enqEmail").value;
+      let phone = document.getElementById("enqPhone").value;
+      let message = document.getElementById("enqMessage").value;
+
+      if(name && email && phone){
+        alert("Thank you " + name + "! Your enquiry has been submitted.");
+        closeEnquiry();
+        // Reset fields
+        document.getElementById("enqName").value="";
+        document.getElementById("enqEmail").value="";
+        document.getElementById("enqPhone").value="";
+        document.getElementById("enqMessage").value="";
+      } else {
+        alert("Please fill in all required fields.");
+      }
+    }
+    
+  </script>
+</body>
+</html>
